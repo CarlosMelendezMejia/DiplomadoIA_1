@@ -253,6 +253,17 @@
     .module-dot.amber { background: var(--amber); }
     .module-dot.blush { background: var(--blush); }
 
+    /* Pre-registration card accent */
+    .preinscripcion-card {
+      border-color: rgba(35,126,245,.35);
+      box-shadow: 0 0 0 1px rgba(35,126,245,.15), 0 8px 40px rgba(0,0,0,.3);
+    }
+    .preinscripcion-card .btn-primary-custom {
+      display: block;
+      text-align: center;
+      font-size: .88rem;
+    }
+
     /* ─── Section base ─────────────────────────────────────────── */
     section { padding: 5rem 0; }
     .section-tag {
@@ -715,8 +726,8 @@
           Diseñado para profesores de educación media superior y superior.
         </p>
         <div class="d-flex flex-wrap gap-3">
-          <a href="#inscripcion" class="btn-primary-custom">
-            <i class="bi bi-arrow-right-circle me-2"></i>Inscríbete ahora
+          <a href="https://forms.gle/wC1so3qeo6cnMXCw8" class="btn-primary-custom">
+            <i class="bi bi-pencil-fill me-2"></i>Preinscríbete ahora
           </a>
           <a href="#modulos" class="btn-outline-custom">
             Ver programa
@@ -742,32 +753,36 @@
         </div>
       </div>
 
-      <!-- Right col: preview card -->
+      <!-- Right col: pre-registration card -->
       <div class="col-lg-5 offset-lg-1 hero-visual">
-        <div class="hero-card">
-          <div class="hero-card-label">Programa completo</div>
-          <ul class="module-list-preview">
+        <div class="hero-card preinscripcion-card">
+          <div class="hero-card-label">
+            <i class="bi bi-pencil-square me-2"></i>Preinscripción abierta
+          </div>
+          <p style="color:rgba(255,255,255,.65); font-size:.85rem; line-height:1.75; margin-bottom:1.4rem;">
+            Asegura tu lugar en el diplomado. El registro es gratuito y sin compromiso.
+            La confirmación definitiva se notificará por correo en un plazo de 48 horas.
+          </p>
+          <ul class="module-list-preview" style="margin-bottom:1.6rem;">
             <li>
               <span class="module-dot"></span>
-              Fundamentos y perspectivas de la IA
+              Cupo limitado · primero en tiempo, primero en derecho
             </li>
             <li>
               <span class="module-dot amber"></span>
-              Ética e integridad académica con IA
+              Confirmación por correo en menos de 48 h
             </li>
             <li>
               <span class="module-dot blush"></span>
-              IA Generativa para el aula universitaria
-            </li>
-            <li>
-              <span class="module-dot"></span>
-              Aprendizaje supervisado y herramientas innovadoras
-            </li>
-            <li>
-              <span class="module-dot amber"></span>
-              Evaluación integral con uso de IA
+              Registro completamente gratuito
             </li>
           </ul>
+          <a href="https://forms.gle/wC1so3qeo6cnMXCw8" class="btn-primary-custom d-block text-center">
+            <i class="bi bi-pencil-fill me-2"></i>Llenar formulario de preinscripción
+          </a>
+          <p style="color:rgba(255,255,255,.35); font-size:.72rem; text-align:center; margin-top:.9rem; margin-bottom:0;">
+            Inicio del diplomado: <strong style="color:rgba(255,255,255,.55);">20 de julio 2026</strong>
+          </p>
         </div>
       </div>
 
@@ -1194,26 +1209,6 @@
             <span class="info-val teal">Diploma UNAM</span>
           </div>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════ CTA INSCRIPCIÓN ══════════ -->
-<section class="cta-section" id="inscripcion">
-  <div class="container">
-    <div class="row align-items-center gy-4">
-      <div class="col-lg-7 fade-up">
-        <h2>¿Listo para transformar<br>tu práctica docente?</h2>
-        <p class="mt-2 mb-0">
-          Inscripciones abiertas. Cupo limitado. Da el primer paso hacia una
-          enseñanza potenciada con inteligencia artificial.
-        </p>
-      </div>
-      <div class="col-lg-4 offset-lg-1 text-lg-end fade-up">
-        <a href="mailto:planeacion@aragon.unam.mx" class="btn-cta">
-          <i class="bi bi-envelope-fill me-2"></i>Solicitar información
-        </a>
       </div>
     </div>
   </div>
