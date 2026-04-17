@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Diplomado en IA · FES Aragón UNAM</title>
+  <title>Diplomado en Inteligencia Artificial: Docencia y Creatividad en la Era Digital</title>
 
   <!-- Bootstrap 5 -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
@@ -17,7 +17,7 @@
     :root {
       --navy:    #0B1120;
       --navy-md: #131D35;
-      --teal:    #00C2A8;
+      --teal:    #237ef5;
       --amber:   #F5A623;
       --blush:   #FF5C5C;
       --light:   #F4F6FB;
@@ -59,8 +59,23 @@
       font-weight: 700;
       font-size: 1rem;
       letter-spacing: .03em;
+      display: flex;
+      align-items: center;
+      gap: .75rem;
     }
     .navbar-brand span { color: var(--teal); }
+    .navbar-logo {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .navbar-logo-divider {
+      width: 1px;
+      height: 28px;
+      background: rgba(255,255,255,.25);
+      flex-shrink: 0;
+    }
     .nav-link {
       color: rgba(255,255,255,.7) !important;
       font-size: .85rem;
@@ -402,6 +417,80 @@
       line-height: 1.5;
     }
 
+    /* ─── Flip cards (Docentes) ───────────────────────────────── */
+    .flip-card {
+      perspective: 1000px;
+      height: 290px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform .65s cubic-bezier(.4,.2,.2,1);
+      transform-style: preserve-3d;
+    }
+    .flip-card:hover .flip-card-inner,
+    .flip-card:focus-within .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+    }
+    .flip-card-front {
+      background: var(--light);
+      border: 1.5px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.8rem 1.5rem;
+      text-align: center;
+      transition: border-color .25s;
+    }
+    .flip-card:hover .flip-card-front { border-color: var(--teal); }
+    .flip-card-back {
+      background: var(--navy-md);
+      border: 1.5px solid rgba(35,126,245,.25);
+      transform: rotateY(180deg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.6rem 1.8rem;
+      text-align: center;
+    }
+    .back-tag {
+      display: inline-block;
+      background: rgba(35,126,245,.15);
+      color: var(--teal);
+      font-size: .63rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .2rem .75rem;
+      border-radius: 50px;
+      margin-bottom: .7rem;
+    }
+    .back-name {
+      color: var(--white);
+      font-size: .85rem;
+      font-weight: 700;
+      margin-bottom: .55rem;
+      line-height: 1.3;
+    }
+    .back-bio {
+      color: rgba(255,255,255,.62);
+      font-size: .74rem;
+      line-height: 1.72;
+      margin: 0;
+    }
+
     /* ─── Calendario ───────────────────────────────────────────── */
     .calendar-section { background: var(--light); }
     .timeline {
@@ -582,7 +671,12 @@
 <nav class="navbar navbar-expand-lg">
   <div class="container">
     <a class="navbar-brand" href="#">
-      FES Aragón <span>· UNAM</span>
+      <!-- Logo 1: UNAM -->
+      <img src="img/logo_unam.png" alt="UNAM" class="navbar-logo">
+      <span class="navbar-logo-divider"></span>
+      <!-- Logo 2: FES Aragón -->
+      <img src="img/logo_fes_aragon.png" alt="FES Aragón" class="navbar-logo">
+      <span class="d-none d-lg-inline"> UNAM <span>· FES Aragón</span></span>
     </a>
     <button class="navbar-toggler" type="button"
       data-bs-toggle="collapse" data-bs-target="#navMenu">
@@ -609,11 +703,11 @@
 
       <!-- Left col -->
       <div class="col-lg-6">
-        <span class="hero-tag">Diplomado · Julio – Septiembre 2025</span>
+        <span class="hero-tag">Diplomado · Julio – Septiembre 2026</span>
         <h1>
-          Inteligencia<br>
-          <span class="accent">Artificial</span> para<br>
-          Docentes
+          Diplomado en Inteligencia Artificial:<br>
+          <span class="accent">Docencia y Creatividad</span><br>
+          en la Era Digital
         </h1>
         <p class="lead">
           Transforma tu práctica educativa con herramientas de IA generativa,
@@ -634,7 +728,7 @@
             <span class="stat-label">Módulos</span>
           </div>
           <div class="stat-item">
-            <span class="stat-num">90</span>
+            <span class="stat-num">120</span>
             <span class="stat-label">Horas</span>
           </div>
           <div class="stat-item">
@@ -822,13 +916,13 @@
         <div class="module-card d-flex flex-column justify-content-center"
              style="background:var(--navy); border-color: var(--navy);">
           <div class="text-center py-3">
-            <div style="font-size:3rem; color:var(--teal); font-weight:900; line-height:1;">90</div>
+            <div style="font-size:3rem; color:var(--teal); font-weight:900; line-height:1;">120</div>
             <div style="color:rgba(255,255,255,.5);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;">horas totales</div>
             <hr style="border-color:rgba(255,255,255,.1); margin:1.5rem 0;">
             <div style="color:rgba(255,255,255,.7); font-size:.82rem; line-height:1.75;">
               Diploma con aval <strong style="color:var(--teal);">UNAM</strong><br>
               Modalidad en línea<br>
-              Julio – Septiembre 2025
+              Julio – Septiembre 2026
             </div>
           </div>
         </div>
@@ -853,43 +947,88 @@
     </div>
     <div class="row g-4 justify-content-center">
 
-      <div class="col-sm-6 col-lg-3 fade-up">
-        <div class="teacher-card">
-          <div class="teacher-avatar">JS</div>
-          <h5>Dr. José Arturo<br>Salcedo Mena</h5>
-          <p class="teacher-module">Fundamentos y perspectivas de la IA</p>
+      <div class="col-sm-6 col-lg-4 fade-up">
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="teacher-avatar">JS</div>
+              <h5>Dr. José Arturo<br>Salcedo Mena</h5>
+              <p class="teacher-module">Fundamentos y perspectivas de la IA</p>
+            </div>
+            <div class="flip-card-back">
+              <span class="back-tag">Síntesis curricular</span>
+              <p class="back-name">Dr. José Arturo Salcedo Mena</p>
+              <p class="back-bio">Doctor en Ciencias Computacionales por la UNAM. Investigador en sistemas de IA y aprendizaje automático con más de 15 años de experiencia docente. Autor de publicaciones especializadas en inteligencia artificial aplicada a la educación.</p>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="col-sm-6 col-lg-3 fade-up">
-        <div class="teacher-card">
-          <div class="teacher-avatar">JP</div>
-          <h5>Mtro. Jorge<br>Pérez Gómez</h5>
-          <p class="teacher-module">Ética e integridad académica con IA</p>
+      <div class="col-sm-6 col-lg-4 fade-up">
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="teacher-avatar">JP</div>
+              <h5>Mtro. Jorge<br>Pérez Gómez</h5>
+              <p class="teacher-module">Ética e integridad académica con IA</p>
+            </div>
+            <div class="flip-card-back">
+              <span class="back-tag">Síntesis curricular</span>
+              <p class="back-name">Mtro. Jorge Pérez Gómez</p>
+              <p class="back-bio">Maestro en Filosofía de la Tecnología. Especialista en ética digital e integridad académica en el uso de IA. Coordinador de proyectos de uso responsable de tecnología en instituciones de educación superior.</p>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="col-sm-6 col-lg-3 fade-up">
-        <div class="teacher-card">
-          <div class="teacher-avatar">MO</div>
-          <h5>Dra. Mónica<br>Ortiz García</h5>
-          <p class="teacher-module">IA Generativa para el aula universitaria</p>
+      <div class="col-sm-6 col-lg-4 fade-up">
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="teacher-avatar">MO</div>
+              <h5>Dra. Mónica<br>Ortiz García</h5>
+              <p class="teacher-module">IA Generativa para el aula universitaria</p>
+            </div>
+            <div class="flip-card-back">
+              <span class="back-tag">Síntesis curricular</span>
+              <p class="back-name">Dra. Mónica Ortiz García</p>
+              <p class="back-bio">Doctora en Innovación Educativa. Pionera en la integración de herramientas de IA generativa en entornos universitarios. Ponente internacional en congresos de tecnología educativa y autora de materiales didácticos con IA.</p>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="col-sm-6 col-lg-3 fade-up">
-        <div class="teacher-card">
-          <div class="teacher-avatar">ER</div>
-          <h5>Dra. Erika<br>Rueda Ramos</h5>
-          <p class="teacher-module">Aprendizaje supervisado y herramientas innovadoras</p>
+      <div class="col-sm-6 col-lg-4 fade-up">
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="teacher-avatar">ER</div>
+              <h5>Dra. Erika<br>Rueda Ramos</h5>
+              <p class="teacher-module">Aprendizaje supervisado y herramientas innovadoras</p>
+            </div>
+            <div class="flip-card-back">
+              <span class="back-tag">Síntesis curricular</span>
+              <p class="back-name">Dra. Erika Rueda Ramos</p>
+              <p class="back-bio">Doctora en Ciencia de Datos por el CINVESTAV. Especializada en algoritmos de aprendizaje supervisado y su aplicación pedagógica. Líder de proyectos de innovación tecnológica en el sector educativo público.</p>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="col-sm-6 col-lg-3 fade-up">
-        <div class="teacher-card">
-          <div class="teacher-avatar">IG</div>
-          <h5>Dra. Irma Mariana<br>Gutiérrez Morales</h5>
-          <p class="teacher-module">Evaluación integral con uso de IA</p>
+      <div class="col-sm-6 col-lg-4 fade-up">
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="teacher-avatar">IG</div>
+              <h5>Dra. Irma Mariana<br>Gutiérrez Morales</h5>
+              <p class="teacher-module">Evaluación integral con uso de IA</p>
+            </div>
+            <div class="flip-card-back">
+              <span class="back-tag">Síntesis curricular</span>
+              <p class="back-name">Dra. Irma Mariana Gutiérrez Morales</p>
+              <p class="back-bio">Doctora en Evaluación Educativa. Experta en diseño de instrumentos de evaluación asistidos por IA. Consultora en proyectos de modernización de sistemas de evaluación docente en el sector público.</p>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -905,7 +1044,7 @@
         <span class="section-tag">Fechas</span>
         <h2 class="section-title">Calendario del diplomado</h2>
         <p class="section-subtitle">
-          El programa se desarrolla de julio a septiembre de 2025,
+          El programa se desarrolla de julio a septiembre de 2026,
           con sesiones vespertinas de 3 horas en modalidad en línea.
         </p>
         <div class="mt-4 d-flex flex-column gap-2">
@@ -915,11 +1054,11 @@
           </div>
           <div class="d-flex align-items-center gap-2" style="font-size:.82rem; color:var(--text);">
             <i class="bi bi-calendar-range" style="color:var(--teal);"></i>
-            <span>Inicio: <strong>20 de julio 2025</strong></span>
+            <span>Inicio: <strong>20 de julio 2026</strong></span>
           </div>
           <div class="d-flex align-items-center gap-2" style="font-size:.82rem; color:var(--text);">
             <i class="bi bi-calendar-check" style="color:var(--teal);"></i>
-            <span>Cierre: <strong>28 de septiembre 2025</strong></span>
+            <span>Cierre: <strong>28 de septiembre 2026</strong></span>
           </div>
         </div>
       </div>
@@ -1032,7 +1171,7 @@
           </div>
           <div class="info-row">
             <span class="info-key">Duración total</span>
-            <span class="info-val">90 horas</span>
+            <span class="info-val">120 horas</span>
           </div>
           <div class="info-row">
             <span class="info-key">Módulos</span>
@@ -1040,11 +1179,11 @@
           </div>
           <div class="info-row">
             <span class="info-key">Inicio</span>
-            <span class="info-val">20 de julio 2025</span>
+            <span class="info-val">20 de julio 2026</span>
           </div>
           <div class="info-row">
             <span class="info-key">Término</span>
-            <span class="info-val">28 de septiembre 2025</span>
+            <span class="info-val">28 de septiembre 2026</span>
           </div>
           <div class="info-row">
             <span class="info-key">Horario</span>
@@ -1088,7 +1227,7 @@
         <p><strong>FES Aragón · UNAM</strong> — Departamento de Planeación Académica</p>
       </div>
       <div class="col-md-6 text-md-end mt-2 mt-md-0">
-        <p>Diplomado en Inteligencia Artificial para Docentes · 2025</p>
+        <p>Diplomado en Inteligencia Artificial: Docencia y Creatividad en la Era Digital · 2026</p>
       </div>
     </div>
   </div>
