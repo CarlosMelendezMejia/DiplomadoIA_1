@@ -294,35 +294,105 @@
     }
 
     /* ─── Para quién ───────────────────────────────────────────── */
-    .audience-section { background: var(--white); }
-    .audience-card {
-      background: var(--light);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 2rem 1.8rem;
-      height: 100%;
-      transition: border-color .25s, transform .2s;
+    .audience-section { 
+      background: linear-gradient(135deg, var(--white) 0%, var(--light) 100%);
+      position: relative;
+      overflow: hidden;
     }
-    .audience-card:hover { border-color: var(--teal); transform: translateY(-4px); }
+    .audience-section::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 300px;
+      height: 300px;
+      background: var(--teal);
+      opacity: .03;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    @media (min-width: 992px) {
+      .audience-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .audience-grid .audience-card:nth-child(4),
+      .audience-grid .audience-card:nth-child(5) {
+        grid-column: span 1;
+      }
+      .audience-grid .audience-card:nth-child(4) {
+        margin-left: calc(50% - 150px);
+      }
+    }
+    .audience-card {
+      background: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      padding: 2rem 1.5rem;
+      height: 100%;
+      position: relative;
+      transition: all .3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 2px 8px rgba(11, 17, 32, .04);
+      overflow: hidden;
+    }
+    .audience-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--teal) 0%, var(--amber) 100%);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .audience-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 32px rgba(35, 126, 245, .15);
+    }
+    .audience-card:hover::before {
+      transform: scaleX(1);
+    }
     .audience-icon {
-      width: 52px; height: 52px;
-      background: var(--navy);
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-md) 100%);
       color: var(--teal);
-      border-radius: var(--radius-sm);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.4rem;
-      margin-bottom: 1.2rem;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.3rem;
+      transition: all .3s ease;
+      position: relative;
+    }
+    .audience-card:hover .audience-icon {
+      transform: scale(1.1) rotate(5deg);
+      background: linear-gradient(135deg, var(--teal) 0%, #1a6ad4 100%);
+      color: var(--white);
     }
     .audience-card h5 {
       font-weight: 700;
-      font-size: .95rem;
-      margin-bottom: .5rem;
+      font-size: 1rem;
+      margin-bottom: .65rem;
       color: var(--navy);
+      transition: color .3s ease;
+    }
+    .audience-card:hover h5 {
+      color: var(--teal);
     }
     .audience-card p {
-      font-size: .83rem;
+      font-size: .85rem;
       color: var(--muted);
-      line-height: 1.7;
+      line-height: 1.65;
       margin: 0;
     }
 
@@ -668,11 +738,85 @@
       transform: translateY(0);
     }
 
+    /* ─── Cuota de recuperación ─────────────────────────────────── */
+    .cuota-section { background: var(--navy); }
+    .cuota-section .section-title { color: var(--white); }
+    .cuota-section .section-subtitle { color: rgba(255,255,255,.55); max-width: 620px; }
+    .cuota-table-wrap {
+      background: rgba(255,255,255,.035);
+      border: 1.5px solid rgba(255,255,255,.1);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .cuota-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0;
+    }
+    .cuota-table thead tr {
+      background: rgba(35,126,245,.12);
+      border-bottom: 1.5px solid rgba(35,126,245,.25);
+    }
+    .cuota-table thead th {
+      color: var(--teal);
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 1rem 1.5rem;
+      white-space: nowrap;
+    }
+    .cuota-table tbody tr {
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      transition: background .2s;
+    }
+    .cuota-table tbody tr:last-child { border-bottom: none; }
+    .cuota-table tbody tr:hover { background: rgba(255,255,255,.03); }
+    .cuota-table tbody tr.row-referral { background: rgba(35,126,245,.05); }
+    .cuota-table tbody tr.row-referral:hover { background: rgba(35,126,245,.09); }
+    .cuota-table tbody td {
+      padding: 1.1rem 1.5rem;
+      color: rgba(255,255,255,.75);
+      font-size: .86rem;
+      vertical-align: middle;
+      line-height: 1.6;
+    }
+    .discount-badge {
+      display: inline-block;
+      background: rgba(245,166,35,.12);
+      color: var(--amber);
+      font-size: .82rem;
+      font-weight: 700;
+      padding: .3rem .9rem;
+      border-radius: 50px;
+      border: 1px solid rgba(245,166,35,.3);
+      white-space: nowrap;
+    }
+    .discount-badge.teal {
+      background: rgba(35,126,245,.15);
+      color: var(--teal);
+      border-color: rgba(35,126,245,.3);
+    }
+    .price-val {
+      color: var(--white);
+      font-weight: 700;
+      font-size: .92rem;
+      white-space: nowrap;
+    }
+    .cuota-note {
+      font-size: .78rem;
+      color: rgba(255,255,255,.35);
+      margin-top: 1.2rem;
+      text-align: center;
+    }
+
     /* ─── Responsive tweaks ────────────────────────────────────── */
     @media (max-width: 768px) {
       .hero { min-height: auto; padding: 3.5rem 0 3rem; }
       .hero-stats { gap: 1.5rem; }
       section { padding: 3.5rem 0; }
+      .cuota-table thead th,
+      .cuota-table tbody td { padding: .8rem .9rem; font-size: .78rem; }
     }
   </style>
 </head>
@@ -699,6 +843,7 @@
         <li class="nav-item"><a class="nav-link" href="#docentes">Docentes</a></li>
         <li class="nav-item"><a class="nav-link" href="#calendario">Calendario</a></li>
         <li class="nav-item"><a class="nav-link" href="#beneficios">Beneficios</a></li>
+        <li class="nav-item"><a class="nav-link" href="#cuota">Cuota</a></li>
         <li class="nav-item ms-lg-2">
           <a class="nav-link btn-nav" href="#inscripcion">Inscribirse</a>
         </li>
@@ -731,6 +876,9 @@
           </a>
           <a href="#modulos" class="btn-outline-custom">
             Ver programa
+          </a>
+          <a href="#cuota" class="btn-outline-custom">
+            <i class="bi bi-tag me-2"></i>Cuota de recuperación
           </a>
         </div>
         <div class="hero-stats">
@@ -766,11 +914,11 @@
           <ul class="module-list-preview" style="margin-bottom:1.6rem;">
             <li>
               <span class="module-dot"></span>
-              Cupo limitado · primero en tiempo, primero en derecho
+              Cupo limitado
             </li>
             <li>
               <span class="module-dot amber"></span>
-              Confirmación por correo en menos de 48 h
+              Confirmación por correo
             </li>
             <li>
               <span class="module-dot blush"></span>
@@ -794,43 +942,40 @@
 <section class="audience-section">
   <div class="container">
     <div class="row mb-5">
-      <div class="col-lg-7 fade-up">
+      <div class="col-lg-8 mx-auto text-center fade-up">
         <span class="section-tag">Dirigido a</span>
         <h2 class="section-title">¿Quién puede participar?</h2>
-        <p class="section-subtitle">
+        <p class="section-subtitle mx-auto">
           Este diplomado está pensado para educadores que desean integrar
           la inteligencia artificial en sus procesos de enseñanza y gestión académica.
         </p>
       </div>
     </div>
-    <div class="row g-4">
-      <div class="col-md-6 col-lg-3 fade-up">
-        <div class="audience-card">
-          <div class="audience-icon"><i class="bi bi-mortarboard"></i></div>
-          <h5>Docentes de nivel superior</h5>
-          <p>Profesores universitarios de cualquier disciplina que quieran innovar en su práctica docente.</p>
-        </div>
+    <div class="audience-grid">
+      <div class="audience-card fade-up">
+        <div class="audience-icon"><i class="bi bi-mortarboard"></i></div>
+        <h5>Docentes de nivel superior</h5>
+        <p>Profesores universitarios de cualquier disciplina que quieran innovar en su práctica docente.</p>
       </div>
-      <div class="col-md-6 col-lg-3 fade-up">
-        <div class="audience-card">
-          <div class="audience-icon"><i class="bi bi-building"></i></div>
-          <h5>Profesores de bachillerato</h5>
-          <p>Personal docente de preparatorias y centros de educación media superior interesado en herramientas de IA.</p>
-        </div>
+      <div class="audience-card fade-up">
+        <div class="audience-icon"><i class="bi bi-building"></i></div>
+        <h5>Profesores de bachillerato</h5>
+        <p>Personal docente de preparatorias y centros de educación media superior interesado en herramientas de IA.</p>
       </div>
-      <div class="col-md-6 col-lg-3 fade-up">
-        <div class="audience-card">
-          <div class="audience-icon"><i class="bi bi-person-gear"></i></div>
-          <h5>Coordinadores académicos</h5>
-          <p>Responsables de programas educativos que buscan integrar la IA en diseño curricular y evaluación.</p>
-        </div>
+      <div class="audience-card fade-up">
+        <div class="audience-icon"><i class="bi bi-person-gear"></i></div>
+        <h5>Coordinadores académicos</h5>
+        <p>Responsables de programas educativos que buscan integrar la IA en diseño curricular y evaluación.</p>
       </div>
-      <div class="col-md-6 col-lg-3 fade-up">
-        <div class="audience-card">
-          <div class="audience-icon"><i class="bi bi-lightbulb"></i></div>
-          <h5>Personal de apoyo educativo</h5>
-          <p>Técnicos académicos y asesores pedagógicos que deseen actualizar sus competencias digitales.</p>
-        </div>
+      <div class="audience-card fade-up">
+        <div class="audience-icon"><i class="bi bi-journal-text"></i></div>
+        <h5>Docentes de nivel básico</h5>
+        <p>Profesores de educación primaria que buscan integrar la inteligencia artificial en sus prácticas pedagógicas.</p>
+      </div>
+      <div class="audience-card fade-up">
+        <div class="audience-icon"><i class="bi bi-lightbulb"></i></div>
+        <h5>Personal de apoyo educativo</h5>
+        <p>Técnicos académicos y asesores pedagógicos que deseen actualizar sus competencias digitales.</p>
       </div>
     </div>
   </div>
@@ -1209,6 +1354,64 @@
             <span class="info-val teal">Diploma UNAM</span>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CUOTA DE RECUPERACIÓN ══════════ -->
+<section class="cuota-section" id="cuota">
+  <div class="container">
+    <div class="row mb-5">
+      <div class="col-lg-8 mx-auto text-center fade-up">
+        <span class="section-tag">Inversión en tu formación</span>
+        <h2 class="section-title">Cuota de recuperación</h2>
+        <p class="section-subtitle mx-auto">
+          Para hacer el diplomado accesible, ofrecemos una cuota diferenciada con
+          beneficios por inscripción anticipada. Entre antes, mayor es el descuento.
+        </p>
+      </div>
+    </div>
+    <div class="row justify-content-center fade-up">
+      <div class="col-lg-10">
+        <div class="cuota-table-wrap">
+          <table class="cuota-table">
+            <thead>
+              <tr>
+                <th>Descuento</th>
+                <th>Período</th>
+                <th>Precio final</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="discount-badge">−20%</span></td>
+                <td>Del 01 al 15 de mayo de 2026</td>
+                <td><span class="price-val">$10,000 MXN</span></td>
+              </tr>
+              <tr>
+                <td><span class="discount-badge">−15%</span></td>
+                <td>Del 01 al 15 de junio de 2026</td>
+                <td><span class="price-val">$10,625 MXN</span></td>
+              </tr>
+              <tr>
+                <td><span class="discount-badge">−10%</span></td>
+                <td>Del 01 al 15 de julio de 2026</td>
+                <td><span class="price-val">$11,250 MXN</span></td>
+              </tr>
+              <tr class="row-referral">
+                <td><span class="discount-badge teal">−25%</span></td>
+                <td>Para personal de la UNAM o instituciones seleccionadas que refiera a una persona y esa persona se inscriba</td>
+                <td><span class="price-val">$9,375 MXN</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="cuota-note">
+          <i class="bi bi-info-circle me-1"></i>
+          Precio regular: <strong style="color:rgba(255,255,255,.55);">$12,500 MXN</strong>
+          &nbsp;·&nbsp; Los descuentos no son acumulables.
+        </p>
       </div>
     </div>
   </div>
